@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,10 +21,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-*q-ekf@ifxr#hiu%$!(c6p9780py$hsdzer&0^)(-11l9em-&d'
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 
@@ -93,11 +94,11 @@ WSGI_APPLICATION = 'core.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'edu_video_db',
-        'USER': 'root',
-        'PASSWORD': 'Kranthi@123',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
+        'NAME': os.environ.get('DB_NAME'),
+        'USER': os.environ.get('DB_USER'),
+        'PASSWORD': os.environ.get('DB_PASSWORD'),
+        'HOST': os.environ.get('DB_HOST'),
+        'PORT': os.environ.get('DB_PORT'),
     }
 }
 
@@ -140,16 +141,15 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 # HeyGen API Integration
-HEYGEN_API_KEY = 'sk_V2_hgu_k1wsqyGS5uk_fWaXaMn0MxS20ei5sxF2N1W1y1LV9Fx4'
+HEYGEN_API_KEY = os.environ.get('HEYGEN_API_KEY')
 
 # ElevenLabs API Integration
-ELEVENLABS_API_KEY = 'sk_61c3f67b4000eb2fd773ea8cfb17ec34d1eb6493473b728f'
-
+ELEVENLABS_API_KEY = os.environ.get('ELEVENLABS_API_KEY')
 # Force Free/Local AI Engine (Set to True to completely disable premium API calls and run purely offline/locally)
 FORCE_LOCAL_AI = False
 
@@ -164,7 +164,7 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = 'hirehub2003@gmail.com'
-EMAIL_HOST_PASSWORD = 'pfcnheerurtiovdn'
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 
